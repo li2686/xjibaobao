@@ -2,6 +2,7 @@
 photos/*
 !photos/manifest.json
 !photos/把你的照片拖进这里.txt
+!photos/memory-*.jpg
 
 .DS_Store
 Thumbs.db
