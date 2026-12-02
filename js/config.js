@@ -1,4 +1,5 @@
 // 星钻圣诞树 · 四大珠宝色盘、高密极细星沙与银河涟漪星海坐标生成器
+import { DEFAULT_PHOTO_NOTES } from './photo-notes.js';
 
 export const TREE_BASE_Y = -5.4;
 export const TREE_HEIGHT = 16.0;
@@ -212,7 +213,12 @@ const NOTE_KEY = 'xinzuan_photo_notes_v1';
 const WISH_KEY = 'xinzuan_wishes_v1';
 
 export function loadPhotoNotes() {
-  try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}'); } catch { return {}; }
+  try {
+    const localNotes = JSON.parse(localStorage.getItem(NOTE_KEY) || '{}');
+    return { ...DEFAULT_PHOTO_NOTES, ...localNotes };
+  } catch {
+    return { ...DEFAULT_PHOTO_NOTES };
+  }
 }
 export function savePhotoNote(id, text) {
   const all = loadPhotoNotes();
